@@ -6,7 +6,7 @@
 
 OneDiff 是一个开箱即用的扩散模型加速库，值得注意的是，有效评估应用加速技术后生成图片的质量至关重要。
 
-OneDiffGenMetrics 目前基于 [Human Preference Dataset v2 (HPD v2)](https://huggingface.co/datasets/zhwang/HPDv2) 的测试数据，计算了包括 Human Preference Score v2 (HPSv2)，CLIP Score，Aesthetic Score 和 Inception Score (IS) 在内的评估指标。
+OneDiffGenMetrics 目前基于 [Human Preference Dataset v2 (HPD v2)](https://huggingface.co/datasets/zhwang/HPDv2) 的测试数据（总计 3200 个 prompts），计算了包括 Human Preference Score v2 (HPSv2)，CLIP Score，Aesthetic Score 和 Inception Score (IS) 在内的评估指标。
 
 HPD v2 是一个大规模的文生图数据集，捕获了来自广泛来源的图像上的人类偏好。HPD v2 的制作流程如下图所示：
 
@@ -26,10 +26,22 @@ HPD v2 是一个大规模的文生图数据集，捕获了来自广泛来源的�
 
 最终使用 OpenCLIP 训练的 ViT-H/14，在 HPD v2 上通过优化 Lpref 在 4,000 步内进行微调，训练了 CLIP 图像编码器的后 20 层和 CLIP 文本编码器的后 11 层。超参数由贝叶斯优化决定，目标是在 HPD v2 测试集上的准确率。
 
+使用 HPS v2，OneDiff 编译、DeepCache 和量化的质量评估如下：
+
+| Optimization Technique | Paintings  | Photo | Concept-Art  | Anime | Average Score |
+|------------------------|-----------------|-------------|-------------------|-------------|---------------|
+| OneDiff Quant + OneDiff DeepCache (EE) | 28.51 ± 0.4962  | 26.91 ± 0.4605 | 28.42 ± 0.3953  | 30.50 ± 0.3470 | 28.58 | 
+| OneDiff Quant (EE)  | 30.05 ± 0.3897  | 28.26 ± 0.4339 | 30.04 ± 0.3807  | 31.79 ± 0.3224 | 30.04 | 
+| OneDiff DeepCache (CE) | 28.45 ± 0.3816  | 27.03 ± 0.3348 | 28.56 ± 0.3517  | 30.49 ± 0.3626 | 28.63 | 
+| OneDiff Compile (CE) | 30.07 ± 0.3789  | 28.42 ± 0.2491 | 30.17 ± 0.2834  | 31.73 ± 0.3485 | 30.10 | 
+| Pytorch | 30.07 ± 0.3887  | 28.43 ± 0.2726 | 30.16 ± 0.2686  | 31.74 ± 0.3691 | 30.10 | 
+
+可以发现，OneDiff 的编译加速是几乎无损的，表现为 Average Score 和 Pytorch 对比没有变化。量化和 DeepCache 虽然会带来轻微损失，但推理速度更快。
+
 HPD v2 的训练数据暂时没有公布。但是，基于 HPD v2 的测试数据，OneDiffGenMetrics 还计算了 CLIP Score，Aesthetic Score 和 IS，以更全面评估 OneDiff 加速后的出图质量。
 
-- CLIP Score
-- Aesthetic Score 
-- IS
+- [CLIP Score](https://github.com/Taited/clip-score)
+- [Aesthetic Score](https://github.com/lixiang007666/improved-aesthetic-predictor)
+- [IS](https://github.com/lzhbrian/metrics)
 
-
+在这些指标上，OneDiff Compile 的结果和 Pytorch 仍然保持一致。
