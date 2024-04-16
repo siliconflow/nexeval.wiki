@@ -30,7 +30,7 @@ In this model, τ is a temperature scalar learned by the CLIP model, and θ repr
 
 ![formula](https://latex.codecogs.com/svg.image?\begin{equation}L_{\text{pref}}=\sum_{j=1}^2&space;y_i\left(\log&space;y_i-\log\hat{y}_j\right)\end{equation})
 
-Eventually, the ViT-H/14 model trained using OpenCLIP is fine-tuned on HPD v2 over 4,000 steps, focusing on the last 20 layers of the CLIP image encoder and the last 11 layers of the CLIP text encoder. Hyperparameters are determined via Bayesian optimization with the goal of achieving accuracy on the HPD v2 test set.
+Eventually, the ViT-H/14 model trained using OpenCLIP is fine-tuned on HPD v2 over 4,000 steps, focusing on the last 20 layers of the CLIP image encoder and the last 11 layers of the CLIP text encoder. 
 
 ## Results and Observations
 
