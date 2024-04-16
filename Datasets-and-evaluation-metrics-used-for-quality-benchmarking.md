@@ -8,9 +8,9 @@
 
 
 ## Introduction
-OneDiff is an out-of-the-box library for accelerating diffusion models, and it is important to effectively evaluate the quality of images generated after applying acceleration techniques.
+**OneDiff** is an out-of-the-box library for accelerating diffusion models, and it is important to effectively evaluate the quality of images generated after applying acceleration techniques.
 
-The OneDiffGenMetrics currently uses test data from the [Human Preference Dataset v2 (HPD v2)](https://huggingface.co/datasets/zhwang/HPDv2), which includes 3,200 prompts, to calculate various evaluation metrics. These metrics include the Human Preference Score v2 (HPS v2), CLIP Score, Aesthetic Score, and Inception Score (IS).
+The **OneDiffGenMetrics** currently uses test data from the [Human Preference Dataset v2 (HPD v2)](https://huggingface.co/datasets/zhwang/HPDv2), which includes **3,200 prompts**, to calculate various evaluation metrics. These metrics include the Human Preference Score v2 (HPS v2), CLIP Score, Aesthetic Score, and Inception Score (IS).
 
 ## Human Preference Dataset v2 (HPD v2)
 HPD v2 is a large-scale text-to-image dataset capturing human preferences across images from various sources. The dataset is structured as follows: 
@@ -34,7 +34,7 @@ Eventually, the ViT-H/14 model trained using OpenCLIP is fine-tuned on HPD v2 ov
 
 ## Results and Observations
 
-Using HPS v2, the quality assessments of OneDiff's compilation, DeepCache, and quantization techniques are as follows:
+Using HPS v2, the quality assessments of **OneDiff**'s compilation, DeepCache, and quantization techniques are as follows:
 
 | Optimization Technique | Paintings  | Photo | Concept-Art  | Anime | Average Score |
 |------------------------|-----------------|-------------|-------------------|-------------|---------------|
@@ -44,11 +44,11 @@ Using HPS v2, the quality assessments of OneDiff's compilation, DeepCache, and q
 | OneDiff Compile (CE) | 30.07 ± 0.3789  | 28.42 ± 0.2491 | 30.17 ± 0.2834  | 31.73 ± 0.3485 | 30.10 | 
 | Pytorch | 30.07 ± 0.3887  | 28.43 ± 0.2726 | 30.16 ± 0.2686  | 31.74 ± 0.3691 | 30.10 | 
 
-It is observed that OneDiff's compilation acceleration is nearly lossless, showing no change in the Average Score compared to Pytorch. Although quantization and DeepCache slightly lower scores, they offer faster inference speeds.
+It is observed that **OneDiff**'s compilation acceleration is nearly lossless, showing no change in the Average Score compared to Pytorch. Although quantization and DeepCache slightly lower scores, they offer faster inference speeds.
 
-The training data for HPD v2 is not yet published. However, based on the HPD v2 test data, OneDiffGenMetrics also calculates CLIP Score, Aesthetic Score, and IS to more comprehensively assess the quality of images produced after acceleration with OneDiff. 
+The training data for HPD v2 is not yet published. However, based on the HPD v2 test data, **OneDiffGenMetrics** also calculates CLIP Score, Aesthetic Score, and IS to more comprehensively assess the quality of images produced after acceleration with **OneDiff**. 
 
-The comparison results on these metrics can be found at https://github.com/siliconflow/OneDiffGenMetrics/blob/main/README.md#sdxl. The results from OneDiff Compile remain consistent with those from Pytorch across these metrics.
+The comparison results on these metrics can be found at https://github.com/siliconflow/OneDiffGenMetrics/blob/main/README.md#sdxl. The results from **OneDiff** Compile remain consistent with those from Pytorch across these metrics.
 
 Details about these metrics can be found at:
 - [CLIP Score](https://github.com/Taited/clip-score)
