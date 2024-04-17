@@ -34,7 +34,7 @@ Eventually, the ViT-H/14 model trained using OpenCLIP is fine-tuned on HPD v2 ov
 
 ## Results and Observations
 
-Using HPS v2, the quality assessments of **OneDiff**'s compilation, DeepCache, and quantization techniques are as follows:
+Using HPS v2, the quality assessments of **OneDiff**'s Compile, DeepCache, and quantization techniques are as follows:
 
 | Optimization Technique | Paintings  | Photo | Concept-Art  | Anime | Average Score |
 |------------------------|-----------------|-------------|-------------------|-------------|---------------|
@@ -44,7 +44,7 @@ Using HPS v2, the quality assessments of **OneDiff**'s compilation, DeepCache, a
 | OneDiff Compile (CE) | 30.07 ± 0.3789  | 28.42 ± 0.2491 | 30.17 ± 0.2834  | 31.73 ± 0.3485 | 30.10 | 
 | Pytorch | 30.07 ± 0.3887  | 28.43 ± 0.2726 | 30.16 ± 0.2686  | 31.74 ± 0.3691 | 30.10 | 
 
-It is observed that **OneDiff**'s compilation acceleration is nearly lossless, showing no change in the Average Score compared to Pytorch. Although quantization and DeepCache slightly lower scores, they offer faster inference speeds.
+It is observed that **OneDiff**'s Compile acceleration is nearly lossless, showing no change in the Average Score compared to Pytorch. Although quantization and DeepCache slightly lower scores, they offer faster inference speeds.
 
 The training data for HPD v2 is not yet published. However, based on the HPD v2 test data, **OneDiffGenMetrics** also calculates CLIP Score, Aesthetic Score, and IS to more comprehensively assess the quality of images produced after acceleration with **OneDiff**. 
 
